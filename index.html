@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عملیات آشتی 😂❤️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Tahoma, sans-serif;
+  background: linear-gradient(135deg,#ffc4d6,#e8caff,#ffd9b5);
+}
+.card {
+  width: 100%;
+  max-width: 430px;
+  padding: 30px 22px;
+  text-align: center;
+  background: rgba(255,255,255,.94);
+  border-radius: 30px;
+  box-shadow: 0 15px 40px #9b477044;
+  animation: appear .5s ease;
+}
+.emoji {
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+h1 {
+  color: #e34f89;
+  font-size: 25px;
+}
+#message {
+  color: #555;
+  font-size: 17px;
+  line-height: 2.2;
+  white-space: pre-line;
+  margin: 25px 0;
+}
+button {
+  border: none;
+  border-radius: 16px;
+  padding: 15px;
+  width: 100%;
+  background: linear-gradient(120deg,#f05b99,#c77be9);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: Tahoma;
+  cursor: pointer;
+  transition: .25s;
+}
+button:hover {
+  transform: scale(1.04);
+}
+button:active {
+  transform: scale(.96);
+}
+.small {
+  margin-top: 15px;
+  font-size: 12px;
+  color: #aaa;
+}
+@keyframes appear {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="emoji" id="emoji">🥹</div>
+  <h1 id="title">عملیات آشتی با مامان 😂</h1>
+  <div id="message">
+دلام🙂‍↔️
+چطول مطولیییی
+ببین چقدر زحمت کشیدم برات برنامه آشتی ساختممممم🥹😂
+گدرمو بیدون...
+  </div>
+  <button onclick="next()">بزن بریم 😂❤️</button>
+  <div class="small">یک برنامه کاملاً محرمانه 🤫</div>
+</div>
+<script>
+const pages = [
+{
+emoji:"🥹",
+title:"مرحله اول 😂",
+message:`دلام🙂‍↔️
+چطول مطولیییی
+ببین چقدر زحمت کشیدم برات برنامه آشتی ساختممممم🥹😂
+گدرمو بیدون...`,
+button:"خب بعدش؟ 😏"
+},
+{
+emoji:"🥱",
+title:"مرحله دوم 🤣",
+message:`خب خب خب ببیننن...
+دیدی من برات از اون کادو خوشگل موشگلا گرفتممم بره روز مادرررر؟!🥱😂
+حالا پولتو برداشتم دوباره کله‌ت قرمز شددد؟🤣`,
+button:"ادامه بده ببینم 😂"
+},
+{
+emoji:"😂",
+title:"مرحله سوم 🚨",
+message:`خلاصه اومدم آشتی کنیم دیگههه
+عصبانی نشو اون موقع مجبور میشیم ببریمت امین آباد (تیمارستان) تازه به خونه خاله لیلا اینا ام نزدیکه😂😂`,
+button:"وای وای 😂"
+},
+{
+emoji:"😭",
+title:"مرحله چهارم 💸",
+message:`موقع هایی که پول مول ندارم میگی نت یا شارژ بزن هرچقدرخواستی میزنم همیشه
+یا میگی برو برام اینو بخر با پول خودم میخرممم
+یعنی من که 80 تومن ازت برداشتم یعنی خودم 79 تومن می ارزم؟😭😂`,
+button:"حالا آخری رو بگو 🤣"
+},
+{
+emoji:"🤗",
+title:"مرحله آخر ❤️",
+message:`خلاصه اَوولِش کن اَبشه یا نبشه؟
+تازه یادت باشه فکر ایکس باکس از سرم خارج نشده و نمیشه هاااا...🤗🤣`,
+button:"جواب نهایی مامان؟ 👀"
+}
+];
+let current = 0;
+function next() {
+  const card = document.getElementById("card");
+  if(current >= pages.length) {
+    document.getElementById("emoji").textContent = "🥰❤️";
+    document.getElementById("title").textContent = "پایان عملیات!";
+    document.getElementById("message").textContent =
+      "مامان جان، دوستت دارمممم ❤️😂\nحالا یه بوس بده ببینم!";
+    card.querySelector("button").textContent = "بوس فرستاده شد 😘";
+    card.querySelector("button").onclick = () => {
+      alert("مامان بهترینه ❤️");
+    };
+    return;
+  }
+  const p = pages[current];
+  card.style.animation = "none";
+  void card.offsetWidth;
+  card.style.animation = "appear .5s ease";
+  document.getElementById("emoji").textContent = p.emoji;
+  document.getElementById("title").textContent = p.title;
+  document.getElementById("message").textContent = p.message;
+  card.querySelector("button").textContent = p.button;
+  current++;
+}
+</script>
+</body>
+</html>
